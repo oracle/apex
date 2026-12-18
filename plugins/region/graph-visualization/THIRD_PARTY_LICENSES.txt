@@ -4,14 +4,44 @@
 Artifacts requiring manual license review:
 - npm/mui-color-input 9.0.0 | Source Url: https://github.com/viclafouch/mui-color-input/tree/v9.0.0 | Attempted License Url: https://raw.githubusercontent.com/viclafouch/mui-color-input/v9.0.0/LICENSE
 
--%% This notice is provided with respect to '@emotion/react' version '11.13.5'.
+-%% This notice is provided with respect to '@dagrejs/dagre' version '3.1.1'.
+
+------------------------------ START OF LICENSE ------------------------------
+Dependency: @dagrejs/dagre
+Version: 3.1.1
+Business Approval: 452182
+Source Url: https://github.com/dagrejs/dagre/tree/v3.1.1
+License Url: https://raw.githubusercontent.com/dagrejs/dagre/v3.1.1/LICENSE
+
+Copyright (c) 2012-2014 Chris Pettitt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+------------------------------- END OF LICENSE -------------------------------
+
+-%% This notice is provided with respect to '@emotion/react' version '11.14.0'.
 
 ------------------------------ START OF LICENSE ------------------------------
 Dependency: @emotion/react
-Version: 11.13.5
-Business Approval: 329360
-Source Url: https://github.com/emotion-js/emotion/tree/%40emotion/react%4011.13.5
-License Url: https://raw.githubusercontent.com/emotion-js/emotion/%40emotion%2Freact%4011.13.5/LICENSE
+Version: 11.14.0
+Business Approval: 467939
+Source Url: https://github.com/emotion-js/emotion/tree/%40emotion/react%4011.14.0
+License Url: https://raw.githubusercontent.com/emotion-js/emotion/%40emotion%2Freact%4011.14.0/LICENSE
 
 MIT License
 
@@ -36,14 +66,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ------------------------------- END OF LICENSE -------------------------------
 
--%% This notice is provided with respect to '@emotion/styled' version '11.13.5'.
+-%% This notice is provided with respect to '@emotion/styled' version '11.14.1'.
 
 ------------------------------ START OF LICENSE ------------------------------
 Dependency: @emotion/styled
-Version: 11.13.5
-Business Approval: 329362
-Source Url: https://github.com/emotion-js/emotion/tree/%40emotion/styled%4011.13.5
-License Url: https://raw.githubusercontent.com/emotion-js/emotion/%40emotion%2Fstyled%4011.13.5/LICENSE
+Version: 11.14.1
+Business Approval: 467961
+Source Url: https://github.com/emotion-js/emotion/tree/%40emotion/styled%4011.14.1
+License Url: https://raw.githubusercontent.com/emotion-js/emotion/%40emotion%2Fstyled%4011.14.1/LICENSE
 
 MIT License
 
@@ -138,14 +168,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ------------------------------- END OF LICENSE -------------------------------
 
--%% This notice is provided with respect to 'DOMPurify' version '3.4.5'.
+-%% This notice is provided with respect to 'DOMPurify' version '3.5.0'.
 
 ------------------------------ START OF LICENSE ------------------------------
 Dependency: DOMPurify
-Version: 3.4.5
-Business Approval: 391581
-Source Url: https://github.com/cure53/DOMPurify/tree/3.4.5
-License Url: https://raw.githubusercontent.com/cure53/DOMPurify/3.4.5/LICENSE
+Version: 3.5.0
+Business Approval: 471441
+Source Url: https://github.com/cure53/DOMPurify/tree/3.5.0
+License Url: https://raw.githubusercontent.com/cure53/DOMPurify/3.5.0/LICENSE
 
 Apache License
                            Version 2.0, January 2004
@@ -388,143 +418,64 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ------------------------------- END OF LICENSE -------------------------------
 
--%% This notice is provided with respect to 'MapLibre GL' version '5.24.0'.
+-%% This notice is provided with respect to 'JavaScript Extension Toolkit (JET)' version '20.1.2'.
 
 ------------------------------ START OF LICENSE ------------------------------
-Dependency: MapLibre GL
-Version: 5.24.0
-Business Approval: 427852
-Source Url: https://github.com/maplibre/maplibre-gl-js/tree/v5.24.0
-License Url: https://raw.githubusercontent.com/maplibre/maplibre-gl-js/v5.24.0/LICENSE.txt
+Dependency: JavaScript Extension Toolkit (JET)
+Version: 20.1.2
+Business Approval: 427515
+Source Url: https://github.com/oracle/oraclejet/tree/20.1.0
+License Url: https://raw.githubusercontent.com/oracle/oraclejet/20.1.0/LICENSE.txt
 
-Copyright (c) 2023, MapLibre contributors
+# Oracle JET
 
-All rights reserved.
+Copyright (c) 2026 Oracle and/or its affiliates.
 
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
+The Universal Permissive License (UPL), Version 1.0
 
-    * Redistributions of source code must retain the above copyright notice,
-      this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above copyright notice,
-      this list of conditions and the following disclaimer in the documentation
-      and/or other materials provided with the distribution.
-    * Neither the name of MapLibre GL JS nor the names of its contributors
-      may be used to endorse or promote products derived from this software
-      without specific prior written permission.
+Subject to the condition set forth below, permission is hereby granted to any
+person obtaining a copy of this software, associated documentation and/or data
+(collectively the "Software"), free of charge and under any and all copyright
+rights in the Software, and any and all patent rights owned or freely
+licensable by each licensor hereunder covering either (i) the unmodified
+Software as contributed to or provided by such licensor, or (ii) the Larger
+Works (as defined below), to deal in both
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
-CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+(a) the Software, and
+(b) any piece of software and/or hardware listed in the lrgrwrks.txt file if
+one is included with the Software (each a "Larger Work" to which the Software
+is contributed by such licensors),
 
+without restriction, including without limitation the rights to copy, create
+derivative works of, display, perform, and distribute the Software and make,
+use, sell, offer for sale, import, export, have made, and have sold the
+Software and the Larger Work(s), and to sublicense the foregoing rights on
+either these or other terms.
 
--------------------------------------------------------------------------------
-
-Contains code from mapbox-gl-js v1.13 and earlier
-
-Version v1.13 of mapbox-gl-js and earlier are licensed under a BSD-3-Clause license
-
-Copyright (c) 2020, Mapbox
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-* Redistributions of source code must retain the above copyright notice,
-  this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright notice,
-  this list of conditions and the following disclaimer in the documentation
-  and/or other materials provided with the distribution.
-* Neither the name of Mapbox GL JS nor the names of its contributors
-  may be used to endorse or promote products derived from this software
-  without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
-CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
-EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
--------------------------------------------------------------------------------
-
-Contains code from glfx.js
-
-Copyright (C) 2011 by Evan Wallace
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+This license is subject to the following condition:
+The above copyright notice and either this complete permission notice or at
+a minimum a reference to the UPL must be included in all copies or
+substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
---------------------------------------------------------------------------------
-
-Contains a portion of d3-color https://github.com/d3/d3-color
-
-Copyright 2010-2016 Mike Bostock
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-* Redistributions of source code must retain the above copyright notice, this
-  list of conditions and the following disclaimer.
-
-* Redistributions in binary form must reproduce the above copyright notice,
-  this list of conditions and the following disclaimer in the documentation
-  and/or other materials provided with the distribution.
-
-* Neither the name of the author nor the names of contributors may be used to
-  endorse or promote products derived from this software without specific prior
-  written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
-ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
-ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ------------------------------- END OF LICENSE -------------------------------
 
--%% This notice is provided with respect to 'npm/@mui/material' version '6.1.7'.
+-%% This notice is provided with respect to 'npm/@mui/material' version '9.5.0'.
 
 ------------------------------ START OF LICENSE ------------------------------
 Dependency: npm/@mui/material
-Version: 6.1.7
-Business Approval: 329347
-Source Url: https://github.com/mui/material-ui/tree/v6.1.7/packages/mui-material
-License Url: https://raw.githubusercontent.com/mui/material-ui/v6.1.7/LICENSE
+Version: 9.5.0
+Business Approval: 469008
+Source Url: https://github.com/mui/material-ui/tree/v9.5.0/packages/mui-material
+License Url: https://raw.githubusercontent.com/mui/material-ui/v9.5.0/LICENSE
 
-The MIT License (MIT)
+MIT License
 
 Copyright (c) 2014 Call-Em-All
 
@@ -569,54 +520,6 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
-------------------------------- END OF LICENSE -------------------------------
-
--%% This notice is provided with respect to 'npm/JavaScript Extension Toolkit (JET)' version '20.1.2'.
-
------------------------------- START OF LICENSE ------------------------------
-Dependency: npm/JavaScript Extension Toolkit (JET)
-Version: 20.1.2
-Business Approval: 427515
-Source Url: https://github.com/oracle/oraclejet/tree/20.1.0
-License Url: https://raw.githubusercontent.com/oracle/oraclejet/20.1.0/LICENSE.txt
-
-# Oracle JET
-
-Copyright (c) 2026 Oracle and/or its affiliates.
-
-The Universal Permissive License (UPL), Version 1.0
-
-Subject to the condition set forth below, permission is hereby granted to any
-person obtaining a copy of this software, associated documentation and/or data
-(collectively the "Software"), free of charge and under any and all copyright
-rights in the Software, and any and all patent rights owned or freely
-licensable by each licensor hereunder covering either (i) the unmodified
-Software as contributed to or provided by such licensor, or (ii) the Larger
-Works (as defined below), to deal in both
-
-(a) the Software, and
-(b) any piece of software and/or hardware listed in the lrgrwrks.txt file if
-one is included with the Software (each a "Larger Work" to which the Software
-is contributed by such licensors),
-
-without restriction, including without limitation the rights to copy, create
-derivative works of, display, perform, and distribute the Software and make,
-use, sell, offer for sale, import, export, have made, and have sold the
-Software and the Larger Work(s), and to sublicense the foregoing rights on
-either these or other terms.
-
-This license is subject to the following condition:
-The above copyright notice and either this complete permission notice or at
-a minimum a reference to the UPL must be included in all copies or
-substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 ------------------------------- END OF LICENSE -------------------------------
 
 -%% This notice is provided with respect to 'npm/Lodash' version '4.18.1'.

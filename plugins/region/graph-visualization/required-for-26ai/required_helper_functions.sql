@@ -55,15 +55,93 @@ CREATE OR REPLACE FUNCTION get_graph_metadata (
     ) RETURN CLOB IS
         v_metadata CLOB;
     BEGIN
+        -- Dictionary views expand into expensive access/privilege checks. Reuse graph-scoped
+        -- rows instead of expanding those views again for every element/property. The hints
+        -- request statement-local materialization; there is no cache across requests/users.
+        WITH graph_elements AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_elements
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        element_labels AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_element_labels
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        element_keys AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_keys
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        label_properties AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_label_properties
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        property_definitions AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_prop_definitions
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        edge_relationships AS (
+            SELECT /*+ materialize */ *
+            FROM sys.all_pg_edge_relationships
+            WHERE owner = p_graph_owner AND graph_name = p_graph_name
+        ),
+        element_objects AS (
+            SELECT /*+ materialize */ DISTINCT e.object_owner, e.object_name,
+                COALESCE(s.table_owner, e.object_owner) AS table_owner,
+                COALESCE(s.table_name, e.object_name) AS table_name
+            FROM graph_elements e
+            LEFT JOIN sys.all_synonyms s
+                ON s.owner = e.object_owner AND s.synonym_name = e.object_name
+        ),
+        -- Read column metadata once for the graph's backing objects, including synonym
+        -- targets used by key metadata. Keep physical object owners for nullability checks.
+        table_columns AS (
+            SELECT /*+ materialize */ c.*
+            FROM sys.all_tab_columns c
+            WHERE EXISTS (
+                SELECT 1 FROM element_objects o
+                WHERE (c.owner = o.table_owner AND c.table_name = o.table_name)
+                   OR (c.owner = o.object_owner AND c.table_name = o.object_name)
+            )
+        )
         SELECT JSON_OBJECT(
     'vertices' VALUE COALESCE((
         SELECT JSON_ARRAYAGG(
             JSON_OBJECT(
+                'elementName' VALUE e.element_name,
                 'labels' VALUE (
                     SELECT JSON_ARRAYAGG(el.label_name)
-                    FROM sys.all_pg_element_labels el
+                    FROM element_labels el
                     WHERE el.element_name = e.element_name AND el.graph_name = p_graph_name AND el.OWNER = p_graph_owner
                 ),
+                'keyColumns' VALUE COALESCE((
+                    SELECT JSON_ARRAYAGG(
+                        JSON_OBJECT(
+                            'columnName' VALUE k.column_name,
+                            'columnId' VALUE c.column_id,
+                            'dbDataType' VALUE c.data_type,
+                            -- Algorithm start-vertex inputs use physical key types and precision,
+                            -- including keys that are not exposed as graph properties.
+                            'dataPrecision' VALUE c.data_precision,
+                            'dataScale' VALUE c.data_scale
+                        ABSENT ON NULL RETURNING CLOB)
+                        ORDER BY c.column_id
+                    RETURNING CLOB)
+                    FROM element_keys k
+                    JOIN element_objects s
+                    ON s.object_owner = e.object_owner
+                       AND s.object_name = e.object_name
+                    JOIN table_columns c
+                    ON c.owner = COALESCE(s.table_owner, e.object_owner)
+                       AND c.table_name = COALESCE(s.table_name, e.object_name)
+                       AND c.column_name = k.column_name
+                    WHERE k.owner = e.owner
+                      AND k.graph_name = e.graph_name
+                      AND k.element_name = e.element_name
+                ), JSON_ARRAY(returning clob)),
                 'properties' VALUE COALESCE((
                     SELECT JSON_ARRAYAGG(
                         JSON_OBJECT(
@@ -85,24 +163,56 @@ CREATE OR REPLACE FUNCTION get_graph_metadata (
                                     WHEN 'Y' THEN false
                                     WHEN 'N' THEN true
                                 END
-                                FROM sys.all_tab_columns col WHERE col.column_name = d.column_name AND col.table_name = e.object_name AND col.owner = e.object_owner
+                                FROM table_columns col WHERE col.column_name = d.column_name AND col.table_name = e.object_name AND col.owner = e.object_owner
                             )
                         ) returning clob
                     )
-                    FROM sys.all_pg_label_properties p INNER JOIN sys.all_pg_prop_definitions d
+                    FROM label_properties p INNER JOIN property_definitions d
                     ON (p.property_name = d.property_name AND p.owner = d.owner AND p.graph_name = d.GRAPH_NAME)
-                    WHERE d.element_name = e.element_name and p.label_name = l.label_name AND p.graph_name = p_graph_name AND p.OWNER = p_graph_owner
+                    WHERE d.element_name = e.element_name
+                      AND p.graph_name = p_graph_name
+                      AND p.owner = p_graph_owner
+                      AND EXISTS (
+                          SELECT 1
+                          FROM element_labels el
+                          WHERE el.element_name = e.element_name
+                            AND el.graph_name = e.graph_name
+                            AND el.owner = e.owner
+                            AND el.label_name = p.label_name
+                      )
+                      AND p.label_name = (
+                          SELECT MIN(p2.label_name)
+                          FROM label_properties p2
+                          INNER JOIN property_definitions d2
+                          ON (p2.property_name = d2.property_name AND p2.owner = d2.owner AND p2.graph_name = d2.graph_name)
+                          WHERE d2.element_name = e.element_name
+                            AND p2.property_name = p.property_name
+                            AND p2.graph_name = p.graph_name
+                            AND p2.owner = p.owner
+                            AND EXISTS (
+                                SELECT 1
+                                FROM element_labels el2
+                                WHERE el2.element_name = e.element_name
+                                  AND el2.graph_name = e.graph_name
+                                  AND el2.owner = e.owner
+                                  AND el2.label_name = p2.label_name
+                            )
+                      )
                 ), JSON_ARRAY(returning clob)) RETURNING CLOB
             ) RETURNING CLOB
         )
-        FROM sys.all_pg_elements e INNER JOIN sys.all_pg_element_labels l ON (e.element_name = l.element_name AND e.graph_name = l.graph_name AND e.owner = l.owner) WHERE e.element_kind = 'VERTEX' AND e.graph_name = p_graph_name AND e.OWNER = p_graph_owner
+        FROM graph_elements e
+        WHERE e.element_kind = 'VERTEX'
+          AND e.graph_name = p_graph_name
+          AND e.owner = p_graph_owner
     ), JSON_ARRAY(returning clob)),
     'edges' VALUE COALESCE((
         SELECT JSON_ARRAYAGG(
             JSON_OBJECT(
+                'elementName' VALUE e.element_name,
                 'labels' VALUE (
                     SELECT JSON_ARRAYAGG(el.label_name)
-                    FROM sys.all_pg_element_labels el
+                    FROM element_labels el
                     WHERE el.element_name = e.element_name AND el.graph_name = p_graph_name AND el.OWNER = p_graph_owner
                 ),
                 'properties' VALUE COALESCE((
@@ -126,20 +236,20 @@ CREATE OR REPLACE FUNCTION get_graph_metadata (
                                     WHEN 'Y' THEN false
                                     WHEN 'N' THEN true
                                 END
-                                FROM sys.all_tab_columns col WHERE col.column_name = d.column_name AND col.table_name = e.object_name AND col.owner = e.object_owner
+                                FROM table_columns col WHERE col.column_name = d.column_name AND col.table_name = e.object_name AND col.owner = e.object_owner
                             ) returning clob
                         ) returning clob
                     )
-                    FROM sys.all_pg_label_properties p INNER JOIN sys.all_pg_prop_definitions d
+                    FROM label_properties p INNER JOIN property_definitions d
                     ON (p.property_name = d.property_name AND p.owner = d.owner AND p.graph_name = d.GRAPH_NAME)
                     WHERE d.element_name = e.element_name and p.label_name = l.label_name AND p.graph_name = p_graph_name AND p.OWNER = p_graph_owner
                 ), JSON_ARRAY(returning clob)),
                 'sourceVertexLabels' VALUE (
                     SELECT JSON_ARRAYAGG(label_name) FROM (
                         SELECT DISTINCT l.label_name as label_name
-                        FROM sys.all_pg_elements e2
-                        INNER JOIN sys.all_pg_element_labels l ON e2.element_name = l.element_name AND e2.GRAPH_NAME = l.GRAPH_NAME AND e2.OWNER = l.OWNER
-                        INNER JOIN sys.all_pg_edge_relationships r ON r.vertex_tab_name = e2.element_name AND e2.GRAPH_NAME = r.GRAPH_NAME AND e2.OWNER = r.OWNER
+                        FROM graph_elements e2
+                        INNER JOIN element_labels l ON e2.element_name = l.element_name AND e2.GRAPH_NAME = l.GRAPH_NAME AND e2.OWNER = l.OWNER
+                        INNER JOIN edge_relationships r ON r.vertex_tab_name = e2.element_name AND e2.GRAPH_NAME = r.GRAPH_NAME AND e2.OWNER = r.OWNER
                         WHERE e2.element_kind = 'VERTEX' AND r.graph_name = e.graph_name AND r.edge_tab_name = e.element_name AND edge_end = 'SOURCE'
                     )
                     FETCH FIRST 1 ROWS ONLY
@@ -147,16 +257,16 @@ CREATE OR REPLACE FUNCTION get_graph_metadata (
                 'targetVertexLabels' VALUE (
                     SELECT JSON_ARRAYAGG(label_name) FROM (
                         SELECT DISTINCT l.label_name as label_name
-                        FROM sys.all_pg_elements e2
-                        INNER JOIN sys.all_pg_element_labels l ON e2.element_name = l.element_name AND e2.GRAPH_NAME = l.GRAPH_NAME AND e2.OWNER = l.OWNER
-                        INNER JOIN sys.all_pg_edge_relationships r ON r.vertex_tab_name = e2.element_name AND e2.GRAPH_NAME = r.GRAPH_NAME AND e2.OWNER = r.OWNER
+                        FROM graph_elements e2
+                        INNER JOIN element_labels l ON e2.element_name = l.element_name AND e2.GRAPH_NAME = l.GRAPH_NAME AND e2.OWNER = l.OWNER
+                        INNER JOIN edge_relationships r ON r.vertex_tab_name = e2.element_name AND e2.GRAPH_NAME = r.GRAPH_NAME AND e2.OWNER = r.OWNER
                         WHERE e2.element_kind = 'VERTEX' AND r.graph_name = e.graph_name AND r.edge_tab_name = e.element_name AND edge_end = 'DESTINATION'
                     )
                     FETCH FIRST 1 ROWS ONLY
                 ) returning clob
             ) returning clob
         )
-        FROM sys.all_pg_elements e INNER JOIN sys.all_pg_element_labels l ON (e.element_name = l.element_name AND e.graph_name = l.graph_name AND e.owner = l.owner) WHERE e.element_kind = 'EDGE' AND e.graph_name = p_graph_name AND e.OWNER = p_graph_owner
+        FROM graph_elements e INNER JOIN element_labels l ON (e.element_name = l.element_name AND e.graph_name = l.graph_name AND e.owner = l.owner) WHERE e.element_kind = 'EDGE' AND e.graph_name = p_graph_name AND e.OWNER = p_graph_owner
     ), JSON_ARRAY(returning clob)) RETURNING CLOB) INTO v_metadata FROM dual;
     RETURN v_metadata;
     END;
